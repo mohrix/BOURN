@@ -1,0 +1,22 @@
+[package]
+name = "bourn"
+version = "1.1.0"
+edition = "2021"
+description = "BOURN — Autonomous AI Agent: code, web, Instagram, magic voice, any provider"
+license = "MIT"
+
+[[bin]]
+name = "bourn"
+path = "src/main.rs"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+regex = "1.13"
+rustyline = "15.0"
+futures = "0.3"
+lopdf = "0.48"
+calamine = "0.40"
+sysinfo = "0.33"
