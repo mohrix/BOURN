@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>BOURN</title>
+<style>
+:root{--bg:#0B0B12;--bg2:#12121D;--card:#171726;--card2:#1E1E30;--rose:#FF3D6E;--coral:#FF7A59;--cyan:#38D6FF;--green:#3DDC84;--amber:#FFC24D;--text:#EDEDF5;--dim:#8A8AA3;--line:#2A2A42}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Tahoma,sans-serif;overflow:hidden}
+#app{display:flex;flex-direction:column;height:100%}
+header{display:flex;align-items:center;gap:12px;padding:14px 16px;background:linear-gradient(135deg,#141422,#0B0B12);border-bottom:1px solid var(--line)}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--rose),var(--coral));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:19px;color:#fff}
+.htxt h1{font-size:17px;font-weight:800;letter-spacing:1px}
+.htxt .sub{font-size:10.5px;color:var(--dim);margin-top:1px}
+.status-dot{width:8px;height:8px;border-radius:50%;background:var(--amber);margin-right:auto}
+.status-dot.on{background:var(--green);box-shadow:0 0 8px var(--green)}
+.status-dot.err{background:var(--rose);box-shadow:0 0 8px var(--rose)}
+.modes{display:flex;gap:8px;padding:10px 14px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.modes::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:7px 14px;border-radius:20px;background:var(--card);border:1px solid var(--line);font-size:12.5px;color:var(--dim);cursor:pointer;user-select:none}
+.chip.active{background:linear-gradient(135deg,var(--rose),var(--coral));color:#fff;border-color:transparent;font-weight:700}
+#out{flex:1;overflow-y:auto;padding:14px}
+#out::-webkit-scrollbar{width:4px}
+#out::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+.msg{max-width:92%;margin-bottom:12px;padding:11px 14px;border-radius:14px;font-size:14px;line-height:1.65;white-space:pre-wrap;word-break:break-word}
+.msg.user{margin-left:auto;background:linear-gradient(135deg,#7A1E3C,#5C1530);border-bottom-right-radius:4px}
+.msg.bot{margin-right:auto;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg.sys{margin:6px auto;text-align:center;background:transparent;color:var(--dim);font-size:11.5px;padding:2px}
+.msg .t{font-size:10px;color:var(--dim);margin-bottom:4px;opacity:.7}
+.tools{display:flex;gap:8px;padding:6px 12px;overflow-x:auto}
+.tools::-webkit-scrollbar{display:none}
+.tool{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:8px 13px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:12.5px;color:var(--text);cursor:pointer}
+.tool .em{font-size:15px}
+.tool.magic{background:linear-gradient(135deg,#31104E,#1B0A2E);border-color:#5B2D91}
+.tool:active{transform:scale(.96)}
+footer{display:flex;gap:8px;padding:10px 12px;background:var(--bg2);border-top:1px solid var(--line);align-items:flex-end}
+#inp{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;color:var(--text);padding:12px 14px;font-size:14.5px;outline:none;resize:none;max-height:110px;min-height:44px;line-height:1.5}
+#inp:focus{border-color:var(--rose)}
+.send{width:46px;height:46px;border-radius:14px;border:none;background:linear-gradient(135deg,var(--rose),var(--coral));color:#fff;font-size:19px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.send:active{transform:scale(.92)}
+#magicOv{position:fixed;inset:0;background:rgba(5,5,10,.94);z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:22px}
+#magicOv.show{display:flex}
+.orb{width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#8A4FFF,#4A1D96 60%,#1B0A2E);box-shadow:0 0 60px rgba(138,79,255,.5);display:flex;align-items:center;justify-content:center;font-size:52px;cursor:pointer}
+.orb.rec{animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);box-shadow:0 0 60px rgba(138,79,255,.5)}50%{transform:scale(1.12);box-shadow:0 0 100px rgba(255,61,110,.8)}}
+.magicTxt{font-size:15px;color:var(--text);text-align:center;line-height:1.7}
+.magicHint{font-size:12px;color:var(--dim)}
+.mclose{position:absolute;top:22px;left:22px;color:var(--dim);font-size:22px;background:none;border:none;cursor:pointer;padding:8px}
+#splash{position:fixed;inset:0;background:var(--bg);z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .5s}
+#splash.hide{opacity:0;pointer-events:none}
+#splash .logo{width:86px;height:86px;font-size:44px;border-radius:24px;animation:breathe 2s infinite ease-in-out}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+#splash h1{font-size:26px;font-weight:900;letter-spacing:4px;background:linear-gradient(135deg,var(--rose),var(--coral));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+#splash p{font-size:12px;color:var(--dim);letter-spacing:1px}
+</style>
+</head>
+<body>
+<div id="splash">
+  <div class="logo">B</div>
+  <h1>BOURN</h1>
+  <p>AUTONOMOUS AI AGENT · v1.1</p>
+</div>
+<div id="app">
+  <header>
+    <div class="logo">B</div>
+    <div class="htxt">
+      <h1>BOURN</h1>
+      <div class="sub" id="modeLabel">الوضع: Hybrid</div>
+    </div>
+    <div class="status-dot" id="dot"></div>
+  </header>
+  <div class="modes" id="modes">
+    <div class="chip" data-m="supervised">👁 Supervised</div>
+    <div class="chip active" data-m="hybrid">⚡ Hybrid</div>
+    <div class="chip" data-m="autonomous">🚀 Autonomous</div>
+    <div class="chip" data-m="root" style="border-color:#7A1E3C;color:#FF6B8F">🔴 ROOT</div>
+  </div>
+  <div id="out"></div>
+  <div class="tools">
+    <div class="tool magic" onclick="openMagic()"><span class="em">✨</span> سجّل صوتك</div>
+    <div class="tool" onclick="quick('/status')">📊 الحالة</div>
+    <div class="tool" onclick="quick('/insta')">📸 إنستغرام</div>
+    <div class="tool" onclick="quick('/provider status')">🔌 المزود</div>
+    <div class="tool" onclick="quick('/undo')">↩️ تراجع</div>
+    <div class="tool" onclick="quick('/new')">🆕 جلسة</div>
+  </div>
+  <footer>
+    <textarea id="inp" rows="1" placeholder="اطلب أي شيء..."></textarea>
+    <button class="send" onclick="send()">➤</button>
+  </footer>
+</div>
+<div id="magicOv">
+  <button class="mclose" onclick="closeMagic()">✕</button>
+  <div class="orb" id="orb">🎤</div>
+  <div class="magicTxt" id="magicTxt">اضغط على الكرة وابدأ الكلام</div>
+  <div class="magicHint">BOURN يسمعك وينفّذ — بلا كتابة</div>
+</div>
+<script>
+var recording=false;
+function $(i){return document.getElementById(i)}
+function add(kind,text,label){
+  var o=$('out'),m=document.createElement('div');m.className='msg '+kind;
+  var t=new Date().toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'});
+  if(kind==='sys'){m.textContent=text}else{
+    m.innerHTML='<div class="t">'+(label||(kind==='user'?'أنت':'BOURN'))+' · '+t+'</div>';
+    var s=document.createElement('span');s.textContent=text;m.appendChild(s);
+  }
+  o.appendChild(m);o.scrollTop=o.scrollHeight;
+}
+function setDot(cls){$('dot').className='status-dot '+cls}
+function send(){
+  var i=$('inp'),v=i.value.trim();
+  if(!v)return;
+  i.value='';i.style.height='auto';
+  add('user',v);
+  setDot('');
+  var r=Bourn.exec(v);
+  setDot(r&&r.indexOf('ERR')===0?'err':'on');
+  if(r){add('bot',r)}
+}
+function quick(cmd){add('user',cmd);setDot('');var r=Bourn.exec(cmd);setDot(r&&r.indexOf('ERR')===0?'err':'on');if(r)add('bot',r)}
+document.getElementById('modes').addEventListener('click',function(e){
+  var c=e.target.closest('.chip');if(!c)return;
+  document.querySelectorAll('.chip').forEach(function(x){x.classList.remove('active')});
+  c.classList.add('active');
+  $('modeLabel').textContent='الوضع: '+(c.dataset.m==='root'?'ROOT 🔴':c.dataset.m.charAt(0).toUpperCase()+c.dataset.m.slice(1));
+});
+function openMagic(){$('magicOv').classList.add('show');recording=false}
+function closeMagic(){if(recording){magicStop()}else{$('magicOv').classList.remove('show')}}
+function stopOrb(){$('orb').classList.remove('rec');$('orb').textContent='🎤';recording=false}
+$('orb').addEventListener('click',function(){
+  if(recording){magicStop();return}
+  recording=true;
+  $('orb').classList.add('rec');$('orb').textContent='⏺';
+  $('magicTxt').textContent='أسمعك الآن... اضغط مجدداً للإرسال';
+  var res=Bourn.magicStart();
+  add('sys',res||'⏺ يسجّل...');
+});
+function magicStop(){
+  stopOrb();
+  add('sys','⏳ يحلّل صوتك وينفّذ...');
+  setDot('');
+  var r=Bourn.magicStop();
+  setDot(r&&r.indexOf('ERR')===0?'err':'on');
+  if(r){add('user','🎤 [رسالة صوتية]');add('bot',r)}
+}
+$('inp').addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}
+});
+$('inp').addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,110)+'px'});
+setTimeout(function(){$('splash').classList.add('hide');
+  add('sys','BOURN v1.1 جاهز — اطلب أي شيء أو اضغط ✨ للصوت');
+  var s=Bourn.status();
+  setDot(s&&s.indexOf('ERR')!==0?'on':'err');
+  if(s&&s.indexOf('ERR')!==0)add('sys',s);
+},1400);
+</script>
+</body>
+</html>

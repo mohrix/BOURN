@@ -44,3 +44,29 @@ bourn --provider-url "https://openrouter.ai/api/v1" \
 ## 📸 الأيقونة
 
 ![BOURN](assets/bourn-icon.png)
+
+---
+
+## 📱 تطبيق APK — BOURN للأندرويد
+
+التطبيق موجود في [apk/bourn-v1.1.apk](apk/bourn-v1.1.apk) — حمّله وثبّته مباشرة.
+
+**واجهة BOURN الكاملة على الجهاز:**
+- شاشة بداية بأنيميشن + تصميم داكن احترافي بألوان BOURN
+- شات حقيقي مع الوكيل — كل رسالة تنفَّذ فعلياً عبر `bourn -p`
+- شرائح الأوضاع: Supervised · Hybrid · Autonomous · **ROOT** 🔴
+- أزرار سريعة: الحالة، إنستغرام، المزود، تراجع، جلسة جديدة
+- **✨ السحر الصوتي**: كرة تسجيل نابضة — اضغط وتكلم واضغط، BOURN يسمع وينفّذ
+- أيقونة BOURN على الشاشة الرئيسية
+
+**متطلب التشغيل:** ثنائي `bourn` مثبّت في Termux (التطبيق يستدعيه مباشرة).
+
+### البناء من المصدر
+```bash
+cd apk-src   # AndroidManifest.xml + MainActivity.java + res/ + assets/
+aapt2 compile --dir res -o res.zip
+aapt2 link -o unsigned.apk -I android-34.jar --manifest AndroidManifest.xml -A assets res.zip
+d8 --release --min-api 24 --lib android-34.jar --output dex/ classes/com/bourn/agent/*.class
+zip -j unsigned.apk dex/classes.dex && zipalign -f 4 unsigned.apk aligned.apk
+apksigner sign --ks bourn.jks --out bourn-v1.1.apk aligned.apk
+```
